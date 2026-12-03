@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import path from 'node:path';
+import fs from 'node:fs';
 import multer from 'multer';
 import { nanoid } from 'nanoid';
 import { config } from './config.js';
@@ -186,6 +187,15 @@ export function createApp() {
       next(err);
     }
   });
+
+  // ---------- 生产：同端口托管前端构建产物 + SPA fallback ----------
+  if (fs.existsSync(config.staticDir)) {
+    app.use(express.static(config.staticDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) return next();
+      res.sendFile(path.join(config.staticDir, 'index.html'));
+    });
+  }
 
   app.use((err, _req, res, _next) => {
     const badRequest = err instanceof multer.MulterError || err.message?.includes('仅支持');
