@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t d">
+  <title id="t">方案C · 里程年轮</title>
+  <desc id="d">环形道路包裹虚线里程刻度，中心是定位图钉。</desc>
+  <rect x="8" y="8" width="184" height="184" rx="48" fill="#F7EFE2"/>
+  <!-- 外环：走过的路，闭合成年轮 -->
+  <circle cx="100" cy="100" r="66" fill="none" stroke="#C1663F" stroke-width="15"/>
+  <!-- 内环：里程刻度 -->
+  <circle cx="100" cy="100" r="45" fill="none" stroke="#C9A227" stroke-width="6"
+          stroke-linecap="round" stroke-dasharray="3 12"/>
+  <!-- 中心定位图钉 -->
+  <!-- 图钉：经典水滴形，两侧贝塞尔平滑收窄到底部尖点 -->
+  <path d="M100 70 C84 70 72 82 72 98 C72 118 100 140 100 140 C100 140 128 118 128 98 C128 82 116 70 100 70 Z"
+        fill="#3E2E24"/>
+  <circle cx="100" cy="98" r="10" fill="#F7EFE2"/>
+</svg>

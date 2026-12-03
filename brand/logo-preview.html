@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>城市记忆地图 · 品牌标志系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --seal: #B8402E;
+      --seal-deep: #8E2F22;
+      --paper: #FAF6EC;
+      --paper-deep: #E7DDC8;
+      --ink: #26221D;
+      --ink-soft: #5B5347;
+      --gold: #A8843F;
+      --line: rgba(38,34,29,.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Serif SC', serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 56px; }
+    header .eyebrow { font: 600 12px/1 'Playfair Display', serif; letter-spacing: .28em; color: var(--seal); }
+    header h1 { font-size: 36px; margin: 12px 0 6px; letter-spacing: -.02em; }
+    header p { color: var(--ink-soft); font-size: 14px; margin: 0; }
+    section { margin-bottom: 64px; }
+    h2 {
+      font-size: 13px; font-weight: 700; letter-spacing: .2em; color: var(--ink-soft);
+      text-transform: uppercase; margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    .hero { display: grid; grid-template-columns: 1.3fr .7fr; gap: 48px; align-items: center; }
+    .hero img { width: 100%; max-width: 520px; height: auto; }
+    .hero p { font-size: 15px; color: var(--ink-soft); }
+    .hero .lead { font-size: 20px; color: var(--ink); line-height: 1.6; margin-bottom: 16px; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cell {
+      background: #fff; border: 1px solid var(--line); padding: 28px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 220px;
+    }
+    .cell.dark { background: var(--ink); }
+    .cell.warm { background: var(--paper-deep); }
+    .cell img { max-width: 100%; }
+    .cell .mark-sm { width: 96px; }
+    .cell .mark-md { width: 150px; }
+    .cell .favicon { width: 64px; }
+    .cell small { display: block; margin-top: 16px; color: var(--ink-faint, #8A8172); font-size: 12px; }
+    .cell.dark small { color: #A9A196; }
+
+    /* 网站顶栏模拟 */
+    .mock-browser { border: 1px solid var(--line); background: #fff; }
+    .mock-browser__bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .mock-browser__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--paper-deep); }
+    .mock-browser__body { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+    .mock-brand { display: flex; align-items: center; gap: 12px; }
+    .mock-brand img { width: 42px; height: 42px; }
+    .mock-brand b { font-size: 17px; font-weight: 700; }
+    .mock-btn { background: var(--ink); color: var(--paper); padding: 8px 18px; border-radius: 3px; font-size: 13px; }
+
+    /* 移动端模拟 */
+    .mock-phone {
+      width: 260px; border: 8px solid var(--ink); border-radius: 28px; background: var(--paper);
+      padding: 18px; text-align: center;
+    }
+    .mock-phone__icon { width: 96px; height: 96px; margin: 12px auto 14px; display: block; }
+    .mock-phone b { display: block; font-size: 15px; }
+    .mock-phone small { color: var(--ink-soft); font-size: 12px; }
+
+    /* 名片模拟 */
+    .mock-card {
+      width: 340px; background: #fff; border: 1px solid var(--line); padding: 28px;
+      box-shadow: 0 8px 28px rgba(38,34,29,.1);
+    }
+    .mock-card img { width: 130px; display: block; margin-bottom: 24px; }
+    .mock-card .line { height: 1px; background: var(--seal); width: 40px; margin-bottom: 16px; }
+    .mock-card p { font-size: 13px; color: var(--ink-soft); margin: 2px 0; }
+
+    .apps { display: grid; grid-template-columns: 1.2fr .8fr 1fr; gap: 28px; align-items: start; }
+
+    .colors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .swatch { border: 1px solid var(--line); }
+    .swatch i { display: block; height: 88px; }
+    .swatch div { padding: 10px; font-size: 12px; }
+    .swatch b { display: block; font-size: 13px; }
+    .swatch code { font-family: monospace; color: var(--ink-soft); }
+
+    .specs { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .specs th, .specs td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .specs th { color: var(--ink-soft); font-weight: 600; width: 26%; }
+    .note { font-size: 13px; color: var(--ink-soft); background: var(--paper-deep); padding: 16px 20px; border-left: 3px solid var(--seal); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">BRAND IDENTITY SYSTEM · 2026</div>
+      <h1>城市记忆地图 · 标志系统</h1>
+      <p>基于原「城」字朱砂印章重设计 — 保留识别锚点，简化几何，优化字重与比例</p>
+    </header>
+
+    <section>
+      <h2>01 / 主标志</h2>
+      <div class="hero">
+        <img src="logo-horizontal.svg" alt="城市记忆地图横版标志" />
+        <div>
+          <p class="lead">一枚盖在城市上的记忆印章。</p>
+          <p>六边形沿用原标志的印章轮廓，转角改为平滑圆角；「城」字提升字重、重新校准字高比例；新增英文副名与朱砂分隔短线，使标志在网站顶栏、移动图标与印刷物料中保持同一识别节奏。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>02 / 图形标与底色适配</h2>
+      <div class="grid">
+        <div class="cell"><img class="mark-md" src="logo-mark.svg" alt="图形标" /><small>标准版 · 暖纸底</small></div>
+        <div class="cell dark"><img class="mark-md" src="logo-mark.svg" alt="图形标深色底" /><small>反白版 · 墨色底</small></div>
+        <div class="cell warm"><img class="favicon" src="favicon.svg" alt="favicon" /><small>简化版 · 64px 图标</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>03 / 场景应用</h2>
+      <div class="apps">
+        <div>
+          <div class="mock-browser">
+            <div class="mock-browser__bar"><i></i><i></i><i></i></div>
+            <div class="mock-browser__body">
+              <div class="mock-brand"><img src="logo-mark.svg" alt="" /><b>城市记忆地图</b></div>
+              <span class="mock-btn">进入</span>
+            </div>
+          </div>
+          <p style="font-size:12px;color:#8A8172;margin-top:10px">网站顶栏 · 标志高度 42px</p>
+        </div>
+        <div class="mock-phone">
+          <img class="mock-phone__icon" src="favicon.svg" alt="App 图标" />
+          <b>城市记忆地图</b>
+          <small>iOS / Android 主屏图标</small>
+        </div>
+        <div>
+          <div class="mock-card">
+            <img src="logo-horizontal.svg" alt="" />
+            <div class="line"></div>
+            <p>每一处，都有人记得</p>
+            <p>城市记忆地图 · 品牌识别</p>
+          </div>
+          <p style="font-size:12px;color:#8A8172;margin-top:10px">印刷名片 · 300dpi 导出</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>04 / 色彩系统</h2>
+      <div class="colors">
+        <div class="swatch"><i style="background:#B8402E"></i><div><b>朱砂</b><code>#B8402E</code></div></div>
+        <div class="swatch"><i style="background:#8E2F22"></i><div><b>深朱砂</b><code>#8E2F22</code></div></div>
+        <div class="swatch"><i style="background:#FAF6EC"></i><div><b>暖纸</b><code>#FAF6EC</code></div></div>
+        <div class="swatch"><i style="background:#26221D"></i><div><b>墨</b><code>#26221D</code></div></div>
+        <div class="swatch"><i style="background:#A8843F"></i><div><b>金</b><code>#A8843F</code></div></div>
+      </div>
+      <p class="note" style="margin-top:16px">主色朱砂维持原品牌色值不变，确保用户识别连续性；暖纸色用于图形反白与背景，墨色用于文字，金色仅用于胶囊/时间等强调语义。</p>
+    </section>
+
+    <section>
+      <h2>05 / 尺寸与留白规范</h2>
+      <table class="specs">
+        <tr><th>图形标最小尺寸</th><td>屏幕 32px / 印刷 12mm — 低于此尺寸「城」字笔画会粘连</td></tr>
+        <tr><th>横版最小宽度</th><td>屏幕 180px / 印刷 45mm — 低于此尺寸改用图形标</td></tr>
+        <tr><th>安全留白</th><td>以印章外接圆的 1/4 为最小留白（SVG 中约 25 单位）</td></tr>
+        <tr><th>深色背景</th><td>使用图形标原色即可（朱砂在墨底上对比度充足）；勿改为白色填充</td></tr>
+        <tr><th>印刷输出</th><td>导出 SVG/PDF，文字需转曲；CMYK 转换时朱砂参考值 C12 M88 Y82 K0</td></tr>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

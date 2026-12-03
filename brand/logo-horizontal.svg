@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" role="img" aria-labelledby="title desc">
+  <title id="title">城市记忆地图 · 横版标志</title>
+  <desc id="desc">圆角六边形印章标志与中文品牌名、英文名的横向组合。</desc>
+  <!-- 印章图形：104 × 104（直接内联几何，避免 use/href 在印刷软件中的兼容问题） -->
+  <g transform="translate(6,18) scale(0.52)">
+    <polygon points="100,28 162.35,64 162.35,136 100,172 37.65,136 37.65,64"
+             fill="#B8402E" stroke="#B8402E" stroke-width="16" stroke-linejoin="round"/>
+    <text x="100" y="100" dy="0.35em" text-anchor="middle"
+          font-family="Noto Serif SC, Songti SC, SimSun, serif" font-weight="700" font-size="92"
+          fill="#FAF6EC">城</text>
+  </g>
+
+  <!-- 中文品牌名 -->
+  <text x="128" y="64" font-family="Noto Serif SC, Songti SC, SimSun, serif"
+        font-weight="700" font-size="44" letter-spacing="2" fill="#26221D">城市记忆地图</text>
+
+  <!-- 分隔短线：品牌色锚点 -->
+  <rect x="129" y="76" width="34" height="3" fill="#B8402E"/>
+
+  <!-- 英文副名 -->
+  <text x="128" y="100" font-family="Playfair Display, Georgia, serif"
+        font-weight="600" font-size="15" letter-spacing="4.5" fill="#8A8172">CITY MEMORY MAP</text>
+</svg>

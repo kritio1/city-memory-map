@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title desc">
+  <title id="title">城市记忆地图 · 印章标志</title>
+  <desc id="desc">朱砂色圆角六边形印章，内为暖纸色「城」字。</desc>
+  <!-- 圆角六边形：以同色粗描边 + round 连接实现平滑转角，比原尖角更现代 -->
+  <polygon points="100,28 162.35,64 162.35,136 100,172 37.65,136 37.65,64"
+           fill="#B8402E" stroke="#B8402E" stroke-width="16" stroke-linejoin="round"/>
+  <!-- 品牌字：宋体 700，字高约占印章内切圆的 55%，居中 -->
+  <text x="100" y="100" dy="0.35em" text-anchor="middle"
+        font-family="Noto Serif SC, Songti SC, SimSun, serif" font-weight="700" font-size="92"
+        fill="#FAF6EC">城</text>
+</svg>

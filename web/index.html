@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3ede1" />
+    <meta name="description" content="城市记忆地图 — 在有故事的地点留下记忆，看见他人的情感地图。" />
+    <link rel="icon" type="image/png" href="/favicon-c.png" />
+    <title>城市记忆地图 · 每一处都有故事</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Noto+Serif+SC:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 地图合规：密钥由 WorkBuddy 本地代理持有，前端零密钥。占位符须原样保留。 -->
+    <script type="text/javascript">
+      window._TMapSecurityConfig = {
+        serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+      };
+    </script>
+    <script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t d">
+  <title id="t">方案A · 归途线</title>
+  <desc id="d">一条蜿蜒的道路从金色起点通向深色目的地标记。</desc>
+  <rect x="8" y="8" width="184" height="184" rx="48" fill="#F7EFE2"/>
+  <!-- 主路：手绘感曲线，粗细统一、圆头收尾 -->
+  <path d="M40 158 C40 122 80 140 84 106 C88 72 118 84 128 54 C134 36 150 42 158 42"
+        fill="none" stroke="#C1663F" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 记忆虚线：沿路延伸的细点，暗示走过的痕迹 -->
+  <path d="M40 158 C40 122 80 140 84 106 C88 72 118 84 128 54 C134 36 150 42 158 42"
+        fill="none" stroke="#F7EFE2" stroke-width="3" stroke-linecap="round"
+        stroke-dasharray="2 14" opacity=".85"/>
+  <!-- 起点：金色圆点 -->
+  <circle cx="40" cy="158" r="10" fill="#C9A227"/>
+  <!-- 终点：目的地标记 -->
+  <circle cx="158" cy="42" r="19" fill="#3E2E24"/>
+  <circle cx="158" cy="42" r="7" fill="#F7EFE2"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t d">
+  <title id="t">方案B · 路网印章</title>
+  <desc id="d">暖棕色圆角印章内是三条交汇的道路，中心为目的地圆点。</desc>
+  <rect x="8" y="8" width="184" height="184" rx="44" fill="#8C5A3C"/>
+  <!-- 三条交汇道路：Y 字形，比十字更柔和 -->
+  <g stroke="#F7EFE2" stroke-width="14" stroke-linecap="round" fill="none">
+    <path d="M100 100 L54 52"/>
+    <path d="M100 100 L146 52"/>
+    <path d="M100 100 L100 156"/>
+  </g>
+  <!-- 交汇中心 -->
+  <circle cx="100" cy="100" r="23" fill="#F7EFE2"/>
+  <circle cx="100" cy="100" r="9" fill="#C1663F"/>
+  <!-- 三个端点：不同色彩标记不同地点 -->
+  <circle cx="54" cy="52" r="8" fill="#C9A227"/>
+  <circle cx="146" cy="52" r="8" fill="#C1663F"/>
+  <circle cx="100" cy="156" r="8" fill="#C9A227"/>
+  <!-- 印章内圈细线 -->
+  <rect x="22" y="22" width="156" height="156" rx="34" fill="none"
+        stroke="#F7EFE2" stroke-width="2" opacity=".45"/>
+</svg>

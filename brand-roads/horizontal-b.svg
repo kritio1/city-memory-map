@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" role="img" aria-labelledby="t d">
+  <title id="t">方案B 横版标志</title>
+  <desc id="d">路网印章图形标与品牌名的横向组合。</desc>
+  <g transform="translate(6,18) scale(0.52)">
+    <rect x="8" y="8" width="184" height="184" rx="44" fill="#8C5A3C"/>
+    <g stroke="#F7EFE2" stroke-width="14" stroke-linecap="round" fill="none">
+      <path d="M100 100 L54 52"/><path d="M100 100 L146 52"/><path d="M100 100 L100 156"/>
+    </g>
+    <circle cx="100" cy="100" r="23" fill="#F7EFE2"/>
+    <circle cx="100" cy="100" r="9" fill="#C1663F"/>
+    <circle cx="54" cy="52" r="8" fill="#C9A227"/>
+    <circle cx="146" cy="52" r="8" fill="#C1663F"/>
+    <circle cx="100" cy="156" r="8" fill="#C9A227"/>
+  </g>
+  <text x="128" y="64" font-family="Noto Serif SC, Songti SC, serif" font-weight="700"
+        font-size="42" letter-spacing="2" fill="#3E2E24">道路交通地图</text>
+  <rect x="129" y="76" width="34" height="3" fill="#C1663F"/>
+  <text x="128" y="100" font-family="Lora, Georgia, serif" font-weight="600"
+        font-size="14" letter-spacing="3.5" fill="#8C5A3C">ROADS &amp; MEMORIES</text>
+</svg>

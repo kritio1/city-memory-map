@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>道路交通地图 · Logo 三方案对比</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Lora:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --terra: #C1663F; --wheat: #C9A227; --ink: #3E2E24;
+      --cream: #F7EFE2; --brown: #8C5A3C; --line: rgba(62,46,36,.14);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink);
+      font-family: 'Noto Serif SC', serif; line-height: 1.7; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 56px 28px 88px; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 40px; }
+    .eyebrow { font: 600 12px/1 'Lora', serif; letter-spacing: .26em; color: var(--terra); }
+    h1 { font-size: 34px; margin: 12px 0 6px; letter-spacing: -.02em; }
+    header p { margin: 0; color: var(--brown); font-size: 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .meta span { font-size: 12px; background: #fff; border: 1px solid var(--line);
+      padding: 5px 12px; border-radius: 99px; }
+
+    .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: #fff; border: 1px solid var(--line); }
+    .card.featured { border: 2px solid var(--terra); }
+    .card__badge { background: var(--terra); color: #fff; font-size: 11px;
+      letter-spacing: .1em; padding: 5px 12px; display: inline-block; }
+    .card__visual { padding: 30px 20px 22px; display: flex; justify-content: center;
+      align-items: center; min-height: 230px; }
+    .card__visual img { width: 172px; height: 172px; }
+    .card__body { padding: 0 22px 24px; border-top: 1px solid var(--line); }
+    .card__body h2 { font-size: 21px; margin: 18px 0 4px; }
+    .card__body .en { font: 600 12px/1 'Lora', serif; letter-spacing: .18em;
+      color: var(--brown); margin-bottom: 14px; }
+    .card__body p { font-size: 13px; color: #6b5748; margin: 0 0 14px; }
+    .row { display: flex; justify-content: space-between; font-size: 12px;
+      padding: 7px 0; border-top: 1px dashed var(--line); }
+    .row b { font-weight: 600; }
+    .stars { color: var(--terra); letter-spacing: 2px; }
+
+    section { margin-top: 52px; }
+    h3 { font-size: 13px; letter-spacing: .18em; color: var(--brown);
+      border-bottom: 1px solid var(--line); padding-bottom: 10px; margin: 0 0 20px; }
+    .horiz { display: grid; gap: 14px; }
+    .horiz div { background: #fff; border: 1px solid var(--line); padding: 20px;
+      display: flex; align-items: center; justify-content: center; }
+    .horiz img { width: 100%; max-width: 500px; }
+
+    .colors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .sw { border: 1px solid var(--line); background: #fff; }
+    .sw i { display: block; height: 76px; }
+    .sw div { padding: 9px 11px; font-size: 12px; }
+    .sw b { display: block; font-size: 13px; }
+    .sw code { font-family: monospace; color: var(--brown); }
+
+    .media { display: grid; grid-template-columns: 1fr 240px; gap: 24px; align-items: start; }
+    .mock { background: #fff; border: 1px solid var(--line); }
+    .mock__bar { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+    .mock__bar i { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #ddd2c0; margin-right: 4px; }
+    .mock__body { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
+    .mock__brand { display: flex; align-items: center; gap: 10px; }
+    .mock__brand img { width: 38px; height: 38px; }
+    .mock__brand b { font-size: 16px; }
+    .mock__btn { background: var(--ink); color: var(--cream); font-size: 12px; padding: 7px 15px; border-radius: 3px; }
+    .phone { width: 220px; border: 7px solid var(--ink); border-radius: 26px;
+      padding: 16px; text-align: center; background: var(--cream); }
+    .phone img { width: 84px; height: 84px; display: block; margin: 10px auto 12px; }
+    .phone b { display: block; font-size: 14px; }
+    .phone small { color: var(--brown); font-size: 11px; }
+    .note { font-size: 13px; color: var(--brown); background: #fff;
+      border-left: 3px solid var(--terra); padding: 14px 18px; margin-top: 16px; }
+    @media (max-width: 900px) {
+      .options { grid-template-columns: 1fr; }
+      .colors { grid-template-columns: repeat(2, 1fr); }
+      .media { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">LOGO DESIGN OPTIONS · 2026</div>
+      <h1>道路交通地图 · 标志方案对比</h1>
+      <p>把功能性路网转化为情感化记忆路径 —— 温暖、有机、全年龄段易识别</p>
+      <div class="meta">
+        <span>品牌：道路交通地图</span><span>受众：大众 / 全年龄段</span>
+        <span>理念：记忆与传承</span><span>风格：温暖有机 · 暖色调</span>
+      </div>
+    </header>
+
+    <div class="options">
+      <article class="card featured">
+        <div class="card__badge">★ 推荐方案</div>
+        <div class="card__visual"><img src="option-a-route.svg" alt="方案A 归途线" /></div>
+        <div class="card__body">
+          <h2>A · 归途线</h2>
+          <div class="en">THE WAY HOME</div>
+          <p>一条手绘感道路从金色起点通往深色目的地，路面虚线是走过的痕迹。一幅画讲完「每条路都通向一段记忆」。</p>
+          <div class="row"><span>识别度</span><span class="stars">★★★★★</span></div>
+          <div class="row"><span>情感温度</span><span class="stars">★★★★★</span></div>
+          <div class="row"><span>最佳场景</span><b>全场景通用</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__badge" style="background:var(--brown)">备选</div>
+        <div class="card__visual"><img src="option-b-junction.svg" alt="方案B 路网印章" /></div>
+        <div class="card__body">
+          <h2>B · 路网印章</h2>
+          <div class="en">ROAD SEAL</div>
+          <p>暖棕印章内三条道路在中心交汇，外圈细线强化印记感。稳重、对称，像一枚官方确认的盖章。</p>
+          <div class="row"><span>识别度</span><span class="stars">★★★★☆</span></div>
+          <div class="row"><span>情感温度</span><span class="stars">★★★☆☆</span></div>
+          <div class="row"><span>最佳场景</span><b>官方 / 印刷物料</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__badge" style="background:var(--brown)">备选</div>
+        <div class="card__visual"><img src="option-c-ring.svg" alt="方案C 里程年轮" /></div>
+        <div class="card__body">
+          <h2>C · 里程年轮</h2>
+          <div class="en">MILE RING</div>
+          <p>环形道路包裹里程刻度，中心是定位图钉。年轮 = 走过的路层层累积，地图属性最直观。</p>
+          <div class="row"><span>识别度</span><span class="stars">★★★★☆</span></div>
+          <div class="row"><span>情感温度</span><span class="stars">★★★★☆</span></div>
+          <div class="row"><span>最佳场景</span><b>App 图标 / 社媒</b></div>
+        </div>
+      </article>
+    </div>
+
+    <section>
+      <h3>横版组合对比</h3>
+      <div class="horiz">
+        <div><img src="horizontal-a.svg" alt="方案A横版" /></div>
+        <div><img src="horizontal-b.svg" alt="方案B横版" /></div>
+        <div><img src="horizontal-c.svg" alt="方案C横版" /></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>色彩系统 · 温暖有机暖色调</h3>
+      <div class="colors">
+        <div class="sw"><i style="background:#C1663F"></i><div><b>赭陶</b><code>#C1663F</code></div></div>
+        <div class="sw"><i style="background:#C9A227"></i><div><b>麦金</b><code>#C9A227</code></div></div>
+        <div class="sw"><i style="background:#3E2E24"></i><div><b>深墨棕</b><code>#3E2E24</code></div></div>
+        <div class="sw"><i style="background:#F7EFE2"></i><div><b>暖米</b><code>#F7EFE2</code></div></div>
+        <div class="sw"><i style="background:#8C5A3C"></i><div><b>棕褐</b><code>#8C5A3C</code></div></div>
+      </div>
+      <p class="note">五色的分工：赭陶画路，麦金标起点，深墨棕定终点与正文，暖米作底，棕褐承载次级信息。整体避开冷色与荧光色，确保「记忆与传承」的温度。</p>
+    </section>
+
+    <section>
+      <h3>媒介应用示意（以推荐方案 A 为例）</h3>
+      <div class="media">
+        <div>
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i></div>
+            <div class="mock__body">
+              <div class="mock__brand"><img src="option-a-route.svg" alt="" /><b>道路交通地图</b></div>
+              <span class="mock__btn">进入</span>
+            </div>
+          </div>
+          <p style="font-size:12px;color:#8C5A3C;margin-top:8px">网站顶栏 · 标志高度 38–42px</p>
+          <div class="mock" style="margin-top:18px;padding:22px">
+            <img src="horizontal-a.svg" alt="名片标志" style="width:100%;max-width:330px;display:block" />
+            <div style="height:1px;background:#C1663F;width:36px;margin:18px 0 12px"></div>
+            <p style="font-size:13px;margin:2px 0">每一条路，都有记忆</p>
+            <p style="font-size:12px;color:#8C5A3C;margin:2px 0">道路交通地图 · 品牌识别</p>
+          </div>
+          <p style="font-size:12px;color:#8C5A3C;margin-top:8px">名片 · 印刷转曲 PDF</p>
+        </div>
+        <div class="phone">
+          <img src="favicon.svg" alt="App 图标" />
+          <b>道路交通地图</b>
+          <small>iOS / Android 主屏图标</small>
+        </div>
+      </div>
+      <p class="note">最小尺寸：图形标屏幕 32px / 印刷 12mm；横版屏幕 180px / 印刷 40mm。低于下限改用纯图形标。</p>
+    </section>
+  </div>
+</body>
+</html>
