@@ -19,3 +19,6 @@ server/uploads/*
 .DS_Store
 Thumbs.db
 *.log
+
+# 应用发布标记
+.wbapp_*.genie
