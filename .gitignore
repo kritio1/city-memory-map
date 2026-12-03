@@ -22,3 +22,6 @@ Thumbs.db
 
 # 应用发布标记
 .wbapp_*.genie
+
+# Git 迁移包（临时产物，不入库）
+*.bundle
