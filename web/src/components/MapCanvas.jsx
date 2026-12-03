@@ -12,6 +12,7 @@ export default function MapCanvas({ stories, view, selectedId, onSelect, onCreat
   const mapRef = useRef(null);
   const layersRef = useRef([]);
   const handlers = useRef({ onSelect, onCreate });
+  const markerClickRef = useRef(false); // 标记点击抑制：避免同时触发地图创建的点击
   const [failed, setFailed] = useState(false);
   handlers.current = { onSelect, onCreate };
 
@@ -27,6 +28,11 @@ export default function MapCanvas({ stories, view, selectedId, onSelect, onCreat
       });
       mapRef.current = map;
       map.on('click', (evt) => {
+        // 若点击落在标记上（标记的 click 已置位），跳过创建故事
+        if (markerClickRef.current) {
+          markerClickRef.current = false;
+          return;
+        }
         const pos = evt.latLng;
         if (pos) handlers.current.onCreate?.({ lat: pos.getLat(), lng: pos.getLng() });
       });
@@ -67,7 +73,11 @@ export default function MapCanvas({ stories, view, selectedId, onSelect, onCreat
       });
       cluster.on('click', (evt) => {
         const id = evt.geometry?.id;
-        if (id) handlers.current.onSelect?.(id);
+        if (id) {
+          markerClickRef.current = true;
+          setTimeout(() => { markerClickRef.current = false; }, 80);
+          handlers.current.onSelect?.(id);
+        }
       });
       layersRef.current.push(cluster);
       return;
@@ -102,7 +112,11 @@ export default function MapCanvas({ stories, view, selectedId, onSelect, onCreat
         })),
       });
       dots.on('click', (evt) => {
-        if (evt.geometry?.id) handlers.current.onSelect?.(evt.geometry.id);
+        if (evt.geometry?.id) {
+          markerClickRef.current = true;
+          setTimeout(() => { markerClickRef.current = false; }, 80);
+          handlers.current.onSelect?.(evt.geometry.id);
+        }
       });
       layersRef.current.push(heat, dots);
       return;
@@ -124,7 +138,11 @@ export default function MapCanvas({ stories, view, selectedId, onSelect, onCreat
       })),
     });
     markers.on('click', (evt) => {
-      if (evt.geometry?.id) handlers.current.onSelect?.(evt.geometry.id);
+      if (evt.geometry?.id) {
+        markerClickRef.current = true;
+        setTimeout(() => { markerClickRef.current = false; }, 80);
+        handlers.current.onSelect?.(evt.geometry.id);
+      }
     });
     layersRef.current.push(markers);
   }, [stories, view]);
